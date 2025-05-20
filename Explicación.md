@@ -1,8 +1,26 @@
+## Comunicación entre Arduino UNO y Raspberry
+
+
+---
+**Objetivo:** Mandar un mensaje a partir de un Arduino UNO y que se imprima en la terminal de una Raspberry Pi.
+
 ### Metodología
 
-Para esta práctica primero se hizo el código que el Arduino UNO le mandará a la Raspberry por comunicación UART.
+---
+* **Entradas:** Código del Arduino UNO.
+* **Salidas:** Impresión en la terminal de la Raspberry Pi.
 
-Primero es necesario definir la velocidad a la que se comunicarán las dos tarjetas:
+* **Condiciones de operación:** 
+
+    * Comunicación estable entre ambas tarjetas por medio de cable USB.
+    * Baud rate (velocidades de transmisión de datos) iguales en ambas tarjetas. 
+
+
+## Arduino UNO
+
+
+---
+Primero es necesario definir la velocidad de transmisión de datos a la que se comunicará la tarjeta:
 
 ```arduino
 void setup() {
@@ -10,7 +28,7 @@ void setup() {
 }
 ```
 
-Después escribimos los mensajes que queremos que la Raspberry imprima en la terminal:
+Después definimos en el bucle del Arduino UNO los mensajes que queremos que la Raspberry Pi imprima en la terminal:
 
 ```arduino
 void loop() {
@@ -31,5 +49,28 @@ void loop() {
 
 }
 ```
+Una vez con el código hecho, se conecta el Arduino UNO con la Raspberry Pi por medio del puerto USB, utilizando la comunicación UART.
+
+## Raspberry Pi
+
+
+---
+En la Raspberry Pi se usa el siguiente código, en el que primero se define la velocidad de transmisión de datos, que debe ser la misma que la del Arduino UNO (9600):
+```python
+import serial
+if __name__ == '__main__':
+    ser = serial.Serial('/dev/ttyACM0', 9600, timeout=1)
+    ser.reset_input_buffer()
+    while True:
+        if ser.in_waiting > 0:
+            line = ser.readline().decode('utf-8').rstrip()
+            print(line)
+```
+Este código decodifica lo que recibe del Arduino UNO y lo imprime en la terminal (Raspberry Pi).
 
 ### Resultados
+
+---
+Lo que pudimos observar en la terminal fue lo siguiente:
+
+<img src="https://github.com/user-attachments/assets/b89fdaa1-b25a-4308-9ad7-aa67470d1e44" width="200">
