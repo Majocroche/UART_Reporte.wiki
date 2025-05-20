@@ -10,6 +10,9 @@
 
 ¿Qué se podría hacer para modificar los resultados?
 * Se podría cambiar la velocidad de transmisión con el fin de que los mensajes se envíen de manera más rápida. Esto nos permitirá definir el mejor Baud Rate para la práctica y ver cuál velocidad de transmisión afecta el rendimiento y la confiabilidad de la comunicación.
-* 
+* Igualmente, se podría disminuir los retrasos entre mensajes para enviar los datos más rápido y analizar si la Raspberry puede procesar los datos sin pérdidas, lo cual pondría a prueba la eficiencia del receptor.
+* Se podría modificar el script para que la Raspberry no solo reciba datos o mensajes, sino que también envíe una respuesta o dato al Arduino por UART con el fin de crear una comunicación bidireccional.
+
+
 
 
