@@ -1,5 +1,5 @@
-Pablo Armando MacBeath Milián
+# GPIO Reporte
 
-Ximena Ortíz Gómez
-
-María José Croche Álvarez
+#### Pablo Armando MacBeath Milián
+#### Ximena Ortíz Gómez
+#### María José Croche Álvarez
