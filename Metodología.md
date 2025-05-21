@@ -16,7 +16,7 @@
     * Baud rate (velocidades de transmisión de datos) iguales en ambas tarjetas. 
 
 
-## Arduino UNO
+## <a href=https://github.com/Majocroche/UART_Reporte/blob/main/uart.ino>Arduino UNO</a>
 
 
 ---
@@ -51,7 +51,7 @@ void loop() {
 ```
 Una vez con el código hecho, se conecta el Arduino UNO con la Raspberry Pi por medio del puerto USB, utilizando la comunicación UART.
 
-## Raspberry Pi
+## <a href=https://github.com/Majocroche/UART_Reporte/blob/main/main.py>Raspberry Pi<a/>
 
 
 ---
