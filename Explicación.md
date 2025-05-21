@@ -22,7 +22,7 @@
 ---
 Primero es necesario definir la velocidad de transmisión de datos a la que se comunicará la tarjeta:
 
-```arduino
+```cpp
 void setup() {
   Serial.begin(9600);
 }
@@ -30,7 +30,7 @@ void setup() {
 
 Después definimos en el bucle del Arduino UNO los mensajes que queremos que la Raspberry Pi imprima en la terminal:
 
-```arduino
+```cpp
 void loop() {
   Serial.println("Hola");
   delay(5000);
@@ -68,9 +68,3 @@ if __name__ == '__main__':
 ```
 Este código decodifica lo que recibe del Arduino UNO y lo imprime en la terminal (Raspberry Pi).
 
-### Resultados
-
----
-Lo que pudimos observar en la terminal fue lo siguiente:
-
-<img src="https://github.com/user-attachments/assets/b89fdaa1-b25a-4308-9ad7-aa67470d1e44" width="200">
